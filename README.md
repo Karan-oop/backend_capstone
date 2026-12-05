@@ -4,6 +4,15 @@ Capstone project (Project 3 — **E-Commerce Platform**). Customers browse a cat
 
 > Payments are mocked for the demo. No card data is ever collected or stored.
 
+## Live demo
+
+| | URL |
+|---|---|
+| **Store** | https://devoted-generosity-production-67056dbb.up.railway.app |
+| **API** | https://backendcapstone-production-cc93cbe7.up.railway.app/api ([health](https://backendcapstone-production-cc93cbe7.up.railway.app/api/health)) |
+
+Hosted on Railway (MongoDB + API + static store). Sign in with the [demo accounts](#demo-accounts) below.
+
 ---
 
 ## Features
@@ -213,6 +222,10 @@ Base URL: `/api`. 🔒 = needs `Authorization: Bearer <token>` · 👑 = admin o
 `GET /api/health` → `{ status: "ok" }`.
 
 ## Deployment
+
+**Current setup (Railway):** one project with three services. The MongoDB service; the API with root `/server` and variables `MONGO_URI=${{MongoDB.MONGO_URL}}`, `JWT_SECRET=${{secret(64)}}`, `JWT_EXPIRES_IN`, `NODE_ENV=production`, `STORE_TZ` and `CLIENT_URL` set to the store URL; and the store with root `/client` and `VITE_API_URL=https://${{<api service>.RAILWAY_PUBLIC_DOMAIN}}/api`. Demo data is loaded with `node src/utils/seed.js` from the API service's console.
+
+Other hosts:
 
 - **Database:** create a free MongoDB Atlas cluster → copy the connection string into `MONGO_URI`.
 - **API (Render/Railway):** root `server`, build `npm install`, start `npm start`, set the env vars above (`CLIENT_URL` = your frontend URL, `NODE_ENV=production`). Run `npm run seed` once from a shell to load demo data.
