@@ -1,6 +1,6 @@
 # Nestly — Full-Stack E-Commerce Platform
 
-Capstone project (Project 3 — **E-Commerce Platform**). Customers browse a catalogue, manage a cart and wishlist, check out with a **simulated payment**, and track orders. Admins manage products, categories, inventory, orders and users from a dashboard.
+Capstone project (**E-Commerce Platform**). Customers browse a catalogue, manage a cart and wishlist, check out with a **simulated payment**, and track orders. Admins manage products, categories, inventory, orders and users from a dashboard.
 
 > Payments are mocked for the demo. No card data is ever collected or stored.
 
